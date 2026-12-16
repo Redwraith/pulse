@@ -33,6 +33,8 @@ body.hideui #bar{transform:translateY(30px)}
 #bar button.on{background:rgba(255,255,255,.14)}
 #tap{position:fixed;left:16px;bottom:calc(var(--sb) + 92px);width:78px;height:78px;border-radius:50%;border:2px solid var(--ac);background:rgba(255,43,214,.2);color:#fff;font:800 15px/1 -apple-system,system-ui,sans-serif;z-index:4;touch-action:manipulation}
 #tap.flash{background:var(--ac);box-shadow:0 0 30px var(--ac)}
+#distBtn{position:fixed;right:16px;bottom:calc(var(--sb) + 92px);width:78px;height:78px;border-radius:50%;border:2px solid var(--ac2);background:rgba(43,240,255,.16);color:#fff;font:800 14px/1 -apple-system,system-ui,sans-serif;z-index:4;touch-action:none}
+#distBtn.on{background:var(--ac2);color:#000;box-shadow:0 0 30px var(--ac2)}
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:5;display:none}
 #scrim.on{display:block}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:70vh;max-height:70dvh;overflow:auto;background:var(--pn);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--ln);border-radius:22px 22px 0 0;padding:4px 16px calc(var(--sb) + 20px);z-index:6;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -82,8 +84,9 @@ input[type=url]{width:100%;font-size:16px;padding:12px;border-radius:12px;border
 <body>
 <canvas id="c"></canvas>
 
-<div id="top" class="ui"><b>PULSE</b><span id="hudScene"></span><span id="recDot" hidden>● REC</span><span id="hudSrc">Nessun audio</span></div>
+<div id="top" class="ui"><b>PULSE</b><span id="hudScene"></span><span id="recDot" hidden>● REC</span><span id="distH"></span><span id="hudSrc">Nessun audio</span></div>
 <button id="tap" class="ui" hidden>TAP</button>
+<button id="distBtn" class="ui" hidden>DIST</button>
 <nav id="bar" class="ui">
   <button data-s="music"><i>♫</i>Musica</button>
   <button data-s="scenes"><i>◎</i>Scene</button>
@@ -116,7 +119,8 @@ input[type=url]{width:100%;font-size:16px;padding:12px;border-radius:12px;border
     <a class="btn" href="https://open.spotify.com/" target="_blank" rel="noopener">Apri Spotify</a>
     <a class="btn" href="https://music.apple.com/" target="_blank" rel="noopener">Apri Apple Music</a>
   </div>
-  <p class="note">iOS non passa ad altre app l'audio di Spotify e Apple Music. Fai partire la musica lì, torna su Pulse e scegli <b>Tap tempo</b>: la musica continua e la grafica segue il battito. Con <b>Microfono</b> Pulse ascolta davvero, ma iOS può mettere in pausa le altre app: in quel caso suona la musica da una cassa o da un altro dispositivo.</p>
+  <p class="note">Fai partire la musica su Spotify o Apple Music, torna su Pulse e scegli <b>Tap tempo</b>: la musica continua e la grafica segue il battito.</p>
+  <p class="note"><b>Perché il microfono ferma Spotify:</b> su iPhone, quando una pagina web accende il microfono, iOS passa l'audio in modalità «chiamata» e mette in pausa la musica delle altre app e delle altre schede. Succede in Safari, Chrome e in ogni browser per iPhone, perché usano tutti il motore di Apple, e una pagina web non può cambiarlo. Con il microfono, quindi, suona la musica da una cassa, dal computer o da un altro telefono.</p>
   <div class="sub">Player Spotify dentro Pulse</div>
   <input id="spUrl" type="url" placeholder="Incolla il link di una playlist o di un brano" autocomplete="off">
   <div class="g2"><button class="btn" id="spGo">Apri il player</button><button class="btn" id="spX">Chiudi player</button></div>
@@ -137,7 +141,11 @@ input[type=url]{width:100%;font-size:16px;padding:12px;border-radius:12px;border
   <div id="fxChips" class="chips"></div>
   <div class="sub">Intensità</div>
   <div id="lookSl"></div>
-  <p class="note">Doppio tocco sullo schermo per un look casuale.</p>
+  <div class="sub">Distorsione del suono</div>
+  <div id="distSl"></div>
+  <div class="chips"><button class="chip" id="cDTouch">Distorci col dito</button><button class="chip" id="cDMon">Microfono in cuffia</button></div>
+  <p class="note">Il pulsante tondo DIST distorce finché lo tieni premuto. Con «Distorci col dito», muovendo il dito sullo schermo: in alto più distorsione, a destra suono più aperto. Funziona su brani, demo e microfono (in cuffia); Spotify e Apple Music non passano da Pulse.</p>
+  <p class="note">Tieni il dito sullo schermo e il visual lo segue. Doppio tocco per un look casuale.</p>
 </section>
 
 <section id="photo" class="sheet" aria-label="Foto e video"><div class="grab"></div><h3>Foto e video</h3>
@@ -158,7 +166,7 @@ input[type=url]{width:100%;font-size:16px;padding:12px;border-radius:12px;border
   <div id="qualSl"></div>
   <div class="chips"><button class="chip" id="cAuto">Autopilota a tempo</button></div>
   <div class="sub">Gesti</div>
-  <p class="note">Tocco: mostra / nasconde i comandi · Doppio tocco: look casuale · Scorri ← →: scena · Scorri ↑: effetti</p>
+  <p class="note">Dito sullo schermo: il visual lo segue · Tocco breve: mostra / nasconde i comandi · Doppio tocco: look casuale · Colpo rapido ← →: scena · Colpo rapido ↑: effetti · DIST tenuto premuto: distorsione</p>
   <div class="sub">Installa sull'iPhone</div>
   <p class="note" id="instNote">In Safari tocca Condividi (il quadrato con la freccia) e poi «Aggiungi alla schermata Home»: Pulse si apre a tutto schermo come un'app.</p>
 </section>
@@ -214,10 +222,10 @@ const VIBES={
 const LOOK=[{k:'master',n:'Intensità',min:0,max:2,d:1},{k:'react',n:'Reattività',min:0,max:2.5,d:1},{k:'speed',n:'Velocità',min:0,max:3,d:1}];
 
 // ================= STATO =================
-const DEF={scene:0,mode:0,pal:1,on:['tr','kal','hue','ch','br','glo'],val:{},look:{master:1,react:1,speed:1,q:.55},orig:true,bpm:120,auto:false};
+const DEF={scene:0,mode:0,pal:1,on:['tr','kal','hue','ch','br','glo'],val:{},look:{master:1,react:1,speed:1,q:.55},orig:true,bpm:120,auto:false,dist:{amt:0,cut:1,touch:false,mon:false}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=clone(DEF);
-try{const s=JSON.parse(localStorage.getItem('pulse.ios.v1')||'null');if(s){S=Object.assign(clone(DEF),s);S.look=Object.assign({},DEF.look,s.look||{});S.on=(S.on||[]).filter(k=>FXI[k]);}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('pulse.ios.v1')||'null');if(s){S=Object.assign(clone(DEF),s);S.look=Object.assign({},DEF.look,s.look||{});S.dist=Object.assign({},DEF.dist,s.dist||{});S.on=(S.on||[]).filter(k=>FXI[k]);}}catch(e){}
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('pulse.ios.v1',JSON.stringify(S))}catch(e){}},300);}
 
 // ================= WEBGL =================
@@ -364,12 +372,15 @@ void main(){
 }`;
 const POST_FS=COMMON+`
 uniform sampler2D SCN,PRV;
+uniform vec2 TP;uniform float TA;
 uniform float fKal,fTil,fTw,fLen,fSpin,fSli,fWar,fRip,fMir,fTr,fTrH,fFz,fFr,fCh,fHue,fRb,fSol,fPos,fGlo,fEdg,fHeat,fCha,fBr;
 vec2 mw2(vec2 v){return 1.-abs(mod(v,2.)-1.);}
 vec3 hueR(vec3 c,float a){const vec3 k=vec3(.57735);float ca=cos(a);return c*ca+cross(k,c)*sin(a)+k*dot(k,c)*(1.-ca);}
 void main(){
   float asp=R.x/R.y;
   vec2 p=(uv-.5)*vec2(asp,1.);
+  vec2 fp=(TP-.5)*vec2(asp,1.);
+  if(TA>0.){vec2 dq=p-fp;float rq=length(dq);p=fp+rot(TA*(2.5+B*2.)*exp(-rq*5.))*dq*(1.-TA*.25*exp(-rq*4.));p-=fp*TA*.85;}
   p*=1.-fBr*.18;
   p=rot(fSpin)*p;
   float r=length(p);
@@ -396,8 +407,10 @@ void main(){
   if(fSol>0.)c=mix(c,.5+.5*sin(c*PI*(2.+fSol*4.)+T),clamp(fSol,0.,1.));
   if(fPos>0.){float lv=mix(14.,2.,clamp(fPos,0.,1.));c=floor(c*lv+.5)/lv;}
   c=hueR(c,fHue);
-  vec2 q=rot(fFr)*((uv-.5)*vec2(asp,1.))*(1.-fFz*.03);
-  vec2 fu=q/vec2(asp,1.)+.5+(vec2(nz(uv*4.+T*.2),nz(uv*4.-T*.2+9.))-.5)*.006*fWar;
+  if(TA>0.){float rf=length((uv-.5)*vec2(asp,1.)-fp);c+=pal(T*.3+rf*3.)*exp(-rf*16.)*TA*(.45+B*.8);}
+  vec2 C=mix(vec2(.5),TP,TA);
+  vec2 q=rot(fFr)*((uv-C)*vec2(asp,1.))*(1.-fFz*.03-TA*.012);
+  vec2 fu=q/vec2(asp,1.)+C+(vec2(nz(uv*4.+T*.2),nz(uv*4.-T*.2+9.))-.5)*.006*fWar;
   vec3 pv=hueR(texture(PRV,fu).rgb,fTrH);
   c=max(c,pv*fTr);
   o=vec4(clamp(c,0.,1.),1.);
@@ -447,15 +460,29 @@ function defaultImg(){
 defaultImg();
 
 // ================= AUDIO =================
+let FXIN,FXDRY,FXDRV,FXSH,FXWET,FXMIX,FXFLT,FXSPK,spkWanted=false,curIsMic=false,lastK=-1;
 let AC=null,AN=null,REC=null,curNode=null,playerNode=null,micStream=null,demoIv=null,demoOut=null,NB=null,SRC='none';
 const audio=new Audio();audio.preload='auto';audio.setAttribute('playsinline','');
 function sess(t){try{if(navigator.audioSession)navigator.audioSession.type=t;}catch(e){}}
 sess('ambient');
-function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();AN=AC.createAnalyser();AN.fftSize=2048;AN.smoothingTimeConstant=.7;REC=AC.createMediaStreamDestination();}
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();AN=AC.createAnalyser();AN.fftSize=2048;AN.smoothingTimeConstant=.7;REC=AC.createMediaStreamDestination();buildChain();}
   if(AC.state!=='running')AC.resume();return AC;}
-function useNode(n,sp){if(curNode){try{curNode.disconnect()}catch(e){}}curNode=n;n.connect(AN);n.connect(REC);if(sp)n.connect(AC.destination);}
-function stopAll(){audio.pause();demoStop();if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}$('#tap').hidden=true;$('#tapBox').hidden=true;}
-function setSrc(mode,label){SRC=mode;$('#hudSrc').textContent=label;$$('#music [data-m]').forEach(b=>b.classList.toggle('main',b.dataset.m===mode));}
+function buildChain(){
+  const G=()=>AC.createGain();FXIN=G();FXDRY=G();FXDRV=G();FXWET=G();FXMIX=G();FXSPK=G();FXWET.gain.value=0;FXSPK.gain.value=0;
+  FXSH=AC.createWaveShaper();FXSH.oversample='4x';FXFLT=AC.createBiquadFilter();FXFLT.type='lowpass';FXFLT.frequency.value=20000;FXFLT.Q.value=5;
+  FXIN.connect(FXDRY);FXDRY.connect(FXMIX);FXIN.connect(FXDRV);FXDRV.connect(FXSH);FXSH.connect(FXWET);FXWET.connect(FXMIX);
+  FXMIX.connect(FXFLT);FXFLT.connect(AN);FXFLT.connect(REC);FXFLT.connect(FXSPK);FXSPK.connect(AC.destination);
+}
+function curve(k){const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=((1+k)*x)/(1+k*Math.abs(x));}return c;}
+function applyDist(amt,cutHz){
+  if(!AC)return;const t=AC.currentTime,k=Math.round(amt*40);if(k!==lastK){FXSH.curve=curve(k*2.5);lastK=k;}
+  const mix=Math.min(1,amt*2.5);FXDRV.gain.setTargetAtTime(1+amt*8,t,.02);FXWET.gain.setTargetAtTime(mix*.5,t,.02);FXDRY.gain.setTargetAtTime(1-mix,t,.02);
+  FXFLT.frequency.setTargetAtTime(cutHz,t,.03);
+}
+function applySpk(){if(AC)FXSPK.gain.setTargetAtTime(spkWanted||(curIsMic&&S.dist.mon)?1:0,AC.currentTime,.03);}
+function useNode(n,sp){if(curNode){try{curNode.disconnect()}catch(e){}}curNode=n;n.connect(FXIN);spkWanted=sp;applySpk();}
+function stopAll(){curIsMic=false;audio.pause();demoStop();if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}$('#tap').hidden=true;$('#tapBox').hidden=true;}
+function setSrc(mode,label){SRC=mode;$('#hudSrc').textContent=label;$('#distBtn').hidden=!['demo','files','mic'].includes(mode);$$('#music [data-m]').forEach(b=>b.classList.toggle('main',b.dataset.m===mode));}
 function closeStart(){if(!$('#start').hidden){$('#start').hidden=true;showUI();}wake();}
 
 // demo sintetizzata
@@ -496,7 +523,8 @@ audio.addEventListener('ended',()=>play(cur+1));
 async function mic(){
   try{sess('play-and-record');ac();
     const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    stopAll();micStream=s;useNode(AC.createMediaStreamSource(s),false);setSrc('mic','Microfono');closeStart();}
+    stopAll();micStream=s;curIsMic=true;useNode(AC.createMediaStreamSource(s),false);setSrc('mic','Microfono');closeStart();
+    if(isIOS)toast('Microfono attivo. Se la musica di Spotify si è fermata è iOS: suonala da una cassa o da un altro dispositivo.',6500);}
   catch(e){sess('ambient');toast(inFrame?'Qui il microfono è bloccato: apri Pulse dal link installabile in Safari.':'Microfono non disponibile ('+(e.name||'errore')+'): consentilo in Impostazioni › Safari › Microfono.',6500);}
 }
 
@@ -570,13 +598,14 @@ $('#vibes').innerHTML=Object.keys(VIBES).map(n=>`<button class="tile" data-v="${
 $('#fxChips').innerHTML=FX.map(f=>`<button class="chip" data-k="${f.k}">${f.n}</button>`).join('');
 LOOK.forEach(d=>slider($('#lookSl'),d,S.look));
 slider($('#qualSl'),{k:'q',n:'Nitidezza',min:.35,max:1,d:.55},S.look);
+slider($('#distSl'),{k:'amt',n:'Distorsione',min:0,max:1,d:0},S.dist);slider($('#distSl'),{k:'cut',n:'Tono',min:0,max:1,d:1},S.dist);
 function syncScene(){$$('#sceneTiles .tile').forEach(b=>b.classList.toggle('on',+b.dataset.i===S.scene));$('#modeBox').hidden=S.scene!==2;
   $$('#modeChips .chip').forEach(b=>b.classList.toggle('on',+b.dataset.i===S.mode));$('#hudScene').textContent=SCENES[S.scene][0];}
 function syncFx(){$$('#fxChips .chip').forEach(b=>b.classList.toggle('on',S.on.includes(b.dataset.k)));}
 function syncPal(){$$('#pals button').forEach(b=>b.classList.toggle('on',+b.dataset.i===S.pal));}
 function setScene(i){S.scene=(i+SCENES.length)%SCENES.length;syncScene();save();toast(SCENES[S.scene][0],1200);}
 function setPal(i){S.pal=i;syncPal();save();}
-function syncAll(){syncScene();syncFx();syncPal();$('#cOrig').classList.toggle('on',S.orig);$('#cAuto').classList.toggle('on',S.auto);$('#bpm').textContent=bpm+' BPM';}
+function syncAll(){syncScene();syncFx();syncPal();$('#cOrig').classList.toggle('on',S.orig);$('#cDTouch').classList.toggle('on',S.dist.touch);$('#cDMon').classList.toggle('on',S.dist.mon);$('#cAuto').classList.toggle('on',S.auto);$('#bpm').textContent=bpm+' BPM';}
 
 // ================= FOTO, VIDEO, LOGO =================
 function stopVisual(){if(vidEl){vidEl.pause();vidEl=null;}}
@@ -645,21 +674,28 @@ $('#fLogo').addEventListener('change',e=>{e.target.files[0]&&loadLogo(e.target.f
 $('#bClr').onclick=()=>{stopVisual();defaultImg();toast('Foto tolta');};$('#bLogoX').onclick=()=>{logoOn=false;};
 $('#cOrig').onclick=()=>{S.orig=!S.orig;syncAll();save();};
 $('#cAuto').onclick=()=>{S.auto=!S.auto;syncAll();save();toast(S.auto?'Autopilota: cambia look ogni 16 battiti':'Autopilota spento',2000);};
+$('#cDTouch').onclick=()=>{S.dist.touch=!S.dist.touch;syncAll();save();toast(S.dist.touch?'Muovi il dito: in alto distorce, a destra apre il suono':'Distorsione col dito spenta',3000);};
+$('#cDMon').onclick=()=>{S.dist.mon=!S.dist.mon;applySpk();syncAll();save();if(S.dist.mon)toast('Usa le cuffie: con l\'altoparlante il microfono fischia',5000);};
+let distHold=false;
+$('#distBtn').addEventListener('pointerdown',e=>{e.preventDefault();distHold=true;$('#distBtn').classList.add('on');ac();});
+for(const ev of ['pointerup','pointerleave','pointercancel'])$('#distBtn').addEventListener(ev,()=>{distHold=false;$('#distBtn').classList.remove('on');});
 $('#bRec').onclick=toggleRec;$('#bSave').onclick=saveVid;$('#bSaveX').onclick=()=>{$('#saveCard').hidden=true;};
 
-// gesti sullo schermo
-let p0=null,lastTap=0,tapTimer=null;
-cv.addEventListener('pointerdown',e=>{p0={x:e.clientX,y:e.clientY,t:performance.now()};});
+// gesti sullo schermo: il visual segue il dito; colpo rapido ← → cambia scena; tocco breve mostra i comandi
+let p0=null,lastTap=0,tapTimer=null;const ptr={on:false,x:.5,y:.5};
+const ptrSet=e=>{ptr.x=e.clientX/innerWidth;ptr.y=1-e.clientY/innerHeight;};
+cv.addEventListener('pointerdown',e=>{p0={x:e.clientX,y:e.clientY,t:performance.now()};if(!open){ptr.on=true;ptrSet(e);}try{cv.setPointerCapture(e.pointerId)}catch(err){}});
+cv.addEventListener('pointermove',e=>{if(ptr.on)ptrSet(e);});
 cv.addEventListener('pointerup',e=>{
-  if(!p0)return;const dx=e.clientX-p0.x,dy=e.clientY-p0.y,dt=performance.now()-p0.t;p0=null;
+  ptr.on=false;if(!p0)return;const dx=e.clientX-p0.x,dy=e.clientY-p0.y,dt=performance.now()-p0.t;p0=null;
   if(open){closeSheets();return;}
-  if(dt<700&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){setScene(S.scene+(dx<0?1:-1));return;}
-  if(dt<700&&dy<-70&&Math.abs(dy)>Math.abs(dx)*1.4){openSheet('fx');return;}
-  if(Math.hypot(dx,dy)<14){const now=performance.now();
+  if(dt<320&&Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.4){setScene(S.scene+(dx<0?1:-1));return;}
+  if(dt<320&&dy<-90&&Math.abs(dy)>Math.abs(dx)*1.4){openSheet('fx');return;}
+  if(dt<260&&Math.hypot(dx,dy)<14){const now=performance.now();
     if(now-lastTap<320){clearTimeout(tapTimer);lastTap=0;randomLook();toast('Look a sorpresa',1000);}
     else{lastTap=now;tapTimer=setTimeout(toggleUI,320);}}
 });
-cv.addEventListener('pointercancel',()=>{p0=null;});
+cv.addEventListener('pointercancel',()=>{p0=null;ptr.on=false;});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
 // avviso installazione
@@ -668,7 +704,7 @@ else if(isIOS&&!standalone){$('#install').hidden=false;$('#install').textContent
 if('serviceWorker' in navigator&&!inFrame&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 // ================= LOOP =================
-let last=performance.now(),T=0,ST=0,spinA=0,hueA=0,fpsN=0,fpsT=0;
+let last=performance.now(),T=0,ST=0,spinA=0,hueA=0,fpsN=0,fpsT=0,tpx=.5,tpy=.5,ta=0,lAmt=-1,lCut=-1;
 function common(p){f2(p,'R',RW,RH);f1(p,'T',T);f1(p,'ST',ST);f1(p,'B',A.bass);f1(p,'M',A.mid);f1(p,'H',A.high);f1(p,'L',A.lvl);f1(p,'BT',A.beat);
   f3(p,'pA',PC.a);f3(p,'pB',PC.b);f3(p,'pC',PC.c);f3(p,'pD',PC.d);i1(p,'FFT',0);}
 function frame(now){
@@ -676,6 +712,9 @@ function frame(now){
   const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;T+=dt;
   fpsN++;fpsT+=dt;if(fpsT>=2){const fps=fpsN/fpsT;if(fps<42&&S.look.q>.36){S.look.q=Math.max(.35,S.look.q-.08);}fpsN=0;fpsT=0;}
   analyse(dt);
+  ta+=((ptr.on?1:0)-ta)*(1-Math.exp(-dt*(ptr.on?10:2.5)));tpx+=(ptr.x-tpx)*(1-Math.exp(-dt*14));tpy+=(ptr.y-tpy)*(1-Math.exp(-dt*14));
+  {let amt=S.dist.amt,cut=S.dist.cut;if(S.dist.touch&&ptr.on){amt=ptr.y;cut=ptr.x;}if(distHold)amt=1;
+   if(AC&&(Math.abs(amt-lAmt)>.01||Math.abs(cut-lCut)>.01)){applyDist(amt,200*Math.pow(100,cut));lAmt=amt;lCut=cut;$('#distH').textContent=amt>.02&&SRC!=='tap'?'Dist '+Math.round(amt*100)+'%':'';}}
   const k=1-Math.exp(-dt*4);
   for(const f of FX){const tg=S.on.includes(f.k)?(S.val[f.k]??f.d):0,c=FXV[f.k]||0;FXV[f.k]=c+(tg-c)*k;}
   const P=PALS[S.pal],kp=1-Math.exp(-dt*2.5);for(const n of 'abcd')for(let j=0;j<3;j++)PC[n][j]+=(P[n][j]-PC[n][j])*kp;
@@ -698,7 +737,7 @@ function frame(now){
   f1(P_post,'fSli',c1(fv('sli')));f1(P_post,'fWar',fv('war'));f1(P_post,'fRip',fv('rip'));f1(P_post,'fMir',fv('mir'));
   f1(P_post,'fTr',Math.min(.985,fv('tr')));f1(P_post,'fTrH',.015+(FXV.hue||0)*.05);f1(P_post,'fFz',fv('fz')*1.5);f1(P_post,'fFr',0);
   f1(P_post,'fCh',fv('ch'));f1(P_post,'fHue',hueA);f1(P_post,'fRb',fv('rb'));f1(P_post,'fSol',fv('sol'));f1(P_post,'fPos',0);
-  f1(P_post,'fGlo',fv('glo'));f1(P_post,'fEdg',fv('edg'));f1(P_post,'fHeat',.3*S.look.master);f1(P_post,'fCha',0);f1(P_post,'fBr',c1(fv('br')));draw();
+  f1(P_post,'fGlo',fv('glo'));f1(P_post,'fEdg',fv('edg'));f1(P_post,'fHeat',.3*S.look.master);f1(P_post,'fCha',0);f1(P_post,'fBr',c1(fv('br')));f2(P_post,'TP',tpx,tpy);f1(P_post,'TA',ta);draw();
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.useProgram(P_blit);common(P_blit);
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,T_fb[w]);i1(P_blit,'SRC',1);
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,T_logo);i1(P_blit,'LOGO',2);
@@ -709,7 +748,7 @@ function frame(now){
 document.body.classList.add('hideui');
 syncAll();
 requestAnimationFrame(frame);
-window.__pulse={A,setScene,tapMode,tap,src:()=>SRC,q:()=>S.look.q};
+window.__pulse={A,setScene,tapMode,tap,src:()=>SRC,q:()=>S.look.q,ptr,dist:()=>({amt:lAmt,drv:FXDRV&&FXDRV.gain.value,wet:FXWET&&FXWET.gain.value,spk:FXSPK&&FXSPK.gain.value})};
 })();
 </script>
 </body>
