@@ -137,6 +137,9 @@ input[type=url]{width:100%;font-size:16px;padding:12px;border-radius:12px;border
 
 <section id="fx" class="sheet" aria-label="Effetti"><div class="grab"></div><h3>Effetti</h3>
   <div id="vibes" class="tiles"></div>
+  <div class="sub">Visioni dei funghi</div>
+  <div id="tripVibes" class="tiles"></div>
+  <div class="chips" style="margin-top:8px"><button class="chip" id="cTrip">Viaggio guidato</button></div>
   <div class="sub">Effetti psichedelici · tocca per accendere</div>
   <div id="fxChips" class="chips"></div>
   <div class="sub">Intensità</div>
@@ -196,7 +199,7 @@ const standalone=navigator.standalone===true||matchMedia('(display-mode: standal
 let toastT;function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms);}
 
 // ================= DATI =================
-const SCENES=[['Fioritura','sciami di luce'],['Frattale','volo nel frattale'],['Limitless','la tua foto, deformata'],['Plasma acido','colore liquido'],['Iperspazio','tunnel di luce'],['Julia','frattale che respira'],['Mente liquida','marmo psichedelico'],['Spettro','mandala di frequenze']];
+const SCENES=[['Fioritura','sciami di luce'],['Frattale','volo nel frattale'],['Limitless','la tua foto, deformata'],['Plasma acido','colore liquido'],['Iperspazio','tunnel di luce'],['Julia','frattale che respira'],['Mente liquida','marmo psichedelico'],['Spettro','mandala di frequenze'],['La Madre','la dea che respira'],['Mantidi','alieni mantidei'],['Mille occhi','si aprono sul beat'],['Funghi','foresta luminosa'],['Fiore della vita','geometria sacra'],['Serpenti','spirali di luce']];
 const MODES=['Smear','Pulsa','Caleido','Tunnel','Caduta','Scioglie','Vortice','Specchi'];
 const PALS=[
 {n:'Arcobaleno',a:[.5,.5,.5],b:[.5,.5,.5],c:[1,1,1],d:[0,.33,.67]},{n:'DMT',a:[.5,.5,.5],b:[.6,.6,.6],c:[1.5,1.2,1],d:[.1,.4,.7]},
@@ -208,7 +211,7 @@ const PALS=[
 {n:'Smeraldo',a:[.3,.55,.45],b:[.3,.45,.35],c:[1,1,1],d:[.3,.1,.6]},{n:'Notte',a:[.35,.35,.42],b:[.35,.35,.4],c:[1,1,1],d:[0,0,.05]}];
 const FX=[['tr','Scie',.85,'-'],['kal','Caleido',.45,'-'],['fz','Zoom infinito',.5,'bass'],['tw','Torsione',.4,'bass'],['war','Liquido',.4,'mid'],['rip','Onde',.4,'high'],
 ['br','Respiro',.5,'bass'],['spin','Rotazione',.3,'-'],['mir','Specchio',1,'-'],['til','Griglia',.3,'-'],['ch','RGB',.5,'bass'],['hue','Colori',.4,'-'],['rb','Acido',.5,'-'],
-['sol','Solarizza',.4,'high'],['glo','Bagliore',.5,'bass'],['edg','Neon',.5,'-'],['sli','Glitch',.4,'beat'],['inv','Negativo',.7,'beat'],['str','Strobo',.35,'beat']].map(([k,n,d,l])=>({k,n,d,l}));
+['sol','Solarizza',.4,'high'],['glo','Bagliore',.5,'bass'],['edg','Neon',.5,'-'],['sli','Glitch',.4,'beat'],['inv','Negativo',.7,'beat'],['str','Strobo',.35,'beat'],['brw','Pareti che respirano',.5,'-'],['cev','Geometria a occhi chiusi',.4,'-']].map(([k,n,d,l])=>({k,n,d,l}));
 const FXI=Object.fromEntries(FX.map(f=>[f.k,f]));
 const VIBES={
  'Viaggio acido':{scene:6,pal:0,on:['tr','kal','hue','war','ch','br']},
@@ -219,10 +222,18 @@ const VIBES={
  'Foto sciolta':{scene:2,mode:5,pal:3,on:['war','tr','rb','rip']},
  'Julia lisergica':{scene:5,pal:1,on:['tr','tw','rb','hue','glo']},
  'Calmo':{scene:3,pal:10,on:['tr','hue','war'],val:{tr:.6,hue:.15,war:.2}}};
+const TRIPV={
+ 'La Madre':{scene:8,pal:3,on:['tr','brw','hue','glo','cev'],val:{tr:.85,brw:.45,hue:.2,glo:.4,cev:.25}},
+ 'Mantidi':{scene:9,pal:12,on:['tr','brw','ch','glo','hue'],val:{tr:.8,brw:.35,hue:.15,glo:.45}},
+ 'Mille occhi':{scene:10,pal:5,on:['tr','brw','fz','hue'],val:{tr:.8,fz:.35,hue:.3}},
+ 'Funghi':{scene:11,pal:3,on:['tr','brw','glo','hue'],val:{tr:.7,brw:.55,hue:.2}},
+ 'Fiore della vita':{scene:12,pal:1,on:['tr','cev','glo','spin'],val:{tr:.85,cev:.35,spin:.15}},
+ 'Serpenti':{scene:13,pal:2,on:['tr','brw','hue','ch'],val:{tr:.8,brw:.4,hue:.3,ch:.3}},
+ 'Picco del trip':{scene:8,pal:1,on:['tr','kal','brw','cev','rb','tw','hue'],val:{tr:.92,kal:.35,brw:.7,cev:.5,rb:.35,tw:.35,hue:.4}}};
 const LOOK=[{k:'master',n:'Intensità',min:0,max:2,d:1},{k:'react',n:'Reattività',min:0,max:2.5,d:1},{k:'speed',n:'Velocità',min:0,max:3,d:1}];
 
 // ================= STATO =================
-const DEF={scene:0,mode:0,pal:1,on:['tr','kal','hue','ch','br','glo'],val:{},look:{master:1,react:1,speed:1,q:.55},orig:true,bpm:120,auto:false,dist:{amt:0,cut:1,touch:false,mon:false}};
+const DEF={scene:0,mode:0,pal:1,on:['tr','kal','hue','ch','br','glo'],val:{},look:{master:1,react:1,speed:1,q:.55},orig:true,bpm:120,auto:false,trip:false,dist:{amt:0,cut:1,touch:false,mon:false}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=clone(DEF);
 try{const s=JSON.parse(localStorage.getItem('pulse.ios.v1')||'null');if(s){S=Object.assign(clone(DEF),s);S.look=Object.assign({},DEF.look,s.look||{});S.dist=Object.assign({},DEF.dist,s.dist||{});S.on=(S.on||[]).filter(k=>FXI[k]);}}catch(e){}
@@ -362,17 +373,213 @@ vec3 sSpec(vec2 p){
   c+=pal(id/nb+.6)*step(r,r0-.01)*step(r0-.01-v*.12,r)*gap*.7;
   return c+pal(ST*.05+.5)*(1.-smoothstep(0.,r0,r))*(.2+B*1.5)*.6;
 }
+// ---- visioni dei funghi: forme ----
+float sdE(vec2 p,vec2 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/max(k1,1e-5);}
+float sdSeg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h);}
+float sdTri(vec2 p,vec2 q){p.x=abs(p.x);vec2 a=p-q*clamp(dot(p,q)/dot(q,q),0.,1.);vec2 b=p-q*vec2(clamp(p.x/q.x,0.,1.),1.);float s=-sign(q.y);vec2 d=min(vec2(dot(a,a),s*(p.x*q.y-p.y*q.x)),vec2(dot(b,b),s*(p.y-q.y)));return -sqrt(d.x)*sign(d.y);}
+float sdEye(vec2 q,float w,float h){float b=w*.5,hh=max(h*.5,1e-3),s=b*b/hh,r=(s+hh)*.5,d=(s-hh)*.5;vec2 p=abs(q.yx);return ((p.y-b)*d>p.x*b)?length(p-vec2(0.,b)):length(p-vec2(-d,0.))-r;}
+float fillD(float d,float aa){return 1.-smoothstep(-aa,aa,d);}
+float lineG(float d,float w){return w*w/(d*d+w*w);}
+vec3 drawEye(vec2 q,float w,float h,float t,vec3 bg,float lx,float ly){
+  float d=sdEye(q,w,h);
+  vec3 c=bg+pal(t+.5)*lineG(d,w*.03)*.8;
+  float ir=min(h*.46,w*.2);
+  vec2 iq=q-vec2(lx*w*.15,ly*h*.25);
+  float ri=length(iq),an=atan(iq.y,iq.x);
+  vec3 iris=pal(t+ri/max(ir,1e-4)*.5)*(.55+.45*sin(an*22.+ri/max(ir,1e-4)*9.))*(1.3-ri/max(ir,1e-4)*.6);
+  vec3 e=vec3(.93,.9,1.);
+  e=mix(e,iris,1.-smoothstep(ir*.94,ir*1.06,ri));
+  float pr=ir*(.3+.3*B);
+  e=mix(e,vec3(0.),1.-smoothstep(pr*.9,pr*1.1,ri));
+  e+=(1.-smoothstep(0.,ir*.22,length(iq-vec2(-ir,ir)*.38)))*.9;
+  e*=.5+.5*clamp(-d/(h*.35+1e-4),0.,1.);
+  return mix(c,e,fillD(d,w*.012));
+}
+// La Madre: dea che respira, terzo occhio, aureola e capelli di luce
+vec3 sMother(vec2 p){
+  float asp=R.x/R.y;
+  vec2 P=rot(sTl)*p/min(asp,1.);
+  float br=1.+.03*sin(ST*.7)+B*.035;
+  P/=br*(.85+sDn*.3);
+  float r=length(P),a=atan(P.y,P.x);
+  vec3 c=pal(r*.8-ST*.05)*.12;
+  float hair=abs(sin(a*(10.+floor(sCx*10.))+sin(r*9.-ST*1.2)*2.2));
+  c+=pal(a*.16+r-ST*.08)*(1.-smoothstep(0.,.18,hair))*smoothstep(.22,.32,r)*(1.-smoothstep(.55,1.1,r))*(.7+B);
+  c+=pal(a*.32+ST*.1)*lineG(abs(r-.46-.01*sin(a*24.+ST*2.)),.006)*1.2;
+  float sh=min(sdE(P-vec2(0.,-.62),vec2(.48,.24)),sdSeg(P,vec2(0.,-.25),vec2(0.,-.42))-.07);
+  vec3 robe=pal(fbm(P*5.+ST*.1)*1.5+P.y)*(.55+.45*sin(P.x*40.+fbm(P*3.)*6.));
+  c=mix(c,robe*.8,fillD(sh,.004));c+=pal(.3+ST*.05)*lineG(sh,.004)*.8;
+  vec2 fq=P-vec2(0.,.02);
+  float fd=sdE(fq,vec2(.205,.28));
+  vec3 skin=pal(fbm(fq*7.+vec2(0.,ST*.08))*1.3+.15)*(.7+.3*sin(length(fq)*60.-ST*2.));
+  c=mix(c,skin*.85,fillD(fd,.004));
+  c+=pal(ST*.07)*lineG(fd,.005)*1.1;
+  float bl=1.-pow(max(0.,sin(ST*.35)),60.);
+  float eh=.05*(.3+.7*bl)*(1.-.35*sFl);
+  for(int i=0;i<2;i++){float sx=i==0?-1.:1.;vec2 eq=rot(.08*sx)*(fq-vec2(.085*sx,.04));c=drawEye(eq,.12,eh,ST*.05+float(i)*.1,c,sin(ST*.3),cos(ST*.23)*.5);}
+  vec2 tq=fq-vec2(0.,.15);
+  float td=sdEye(tq.yx,.07,.034);
+  c=mix(c,pal(ST*.2+.5)*(1.1+BT),fillD(td,.002)*(.65+.35*BT));
+  c+=pal(ST*.2)*lineG(td,.004)*(1.+BT*2.);
+  c+=pal(.2)*lineG(sdSeg(fq,vec2(-.012,-.02),vec2(-.02,-.08)),.002)*.6;
+  float md=sdEye(fq-vec2(0.,-.15),.09,.022+.012*M);
+  c=mix(c,pal(.95+ST*.03)*.9,fillD(md,.002));
+  for(int k=0;k<7;k++){float an=PI*.5+(float(k)-3.)*.22;vec2 jp=vec2(cos(an),sin(an))*.3;c+=pal(float(k)*.14+ST*.1)*lineG(length(fq-jp),.008)*(.6+B);}
+  return c;
+}
+// alieno mantideo
+void mantis(inout vec3 c,vec2 q,float t){
+  float sway=sin(t*1.1)*.03;
+  vec2 h=rot(sin(t*1.3)*.08)*(q-vec2(0.,.12));
+  float head=min(sdTri(h-vec2(0.,-.1),vec2(.15,.16))-.015,sdE(h-vec2(0.,.05),vec2(.15,.045)));
+  float thor=sdSeg(q,vec2(0.,.02),vec2(0.,-.36))-.03;
+  float abd=sdE(q-vec2(0.,-.62),vec2(.085,.22));
+  float arm=1e3;float ga=B*.4+sin(t*2.)*.05;
+  for(int i=0;i<2;i++){float sx=i==0?-1.:1.;
+    vec2 s0=vec2(.035*sx,-.16),s1=vec2((.16+ga*.1)*sx,-.25-ga*.05),s2=vec2(.05*sx,-.34+ga*.06);
+    arm=min(arm,min(sdSeg(q,s0,s1),sdSeg(q,s1,s2))-.016);
+    for(int k=0;k<3;k++){vec2 sp=mix(s1,s2,.25+float(k)*.22);arm=min(arm,sdSeg(q,sp,sp+vec2(0.,.035))-.004);}
+  }
+  float body=min(min(thor,abd),arm);
+  vec3 bc=pal(.33+fbm(q*10.)*.35+t*.02)*(.45+.35*sin(q.y*70.));
+  c=mix(c,bc,fillD(body,.004));c+=pal(.4+t*.03)*lineG(body,.004)*.7;
+  c=mix(c,bc*1.15,fillD(head,.004));c+=pal(.45+t*.03)*lineG(head,.004)*.9;
+  for(int i=0;i<2;i++){float sx=i==0?-1.:1.;
+    vec2 eq=rot(.55*sx)*(h-vec2(.105*sx,.035));
+    float ed=sdE(eq,vec2(.065,.042));
+    vec2 hf=fract(eq*95.)-.5;
+    vec3 ec=pal(t*.15+length(eq)*4.)*(1.1+BT*.8)*(.55+.45*(1.-smoothstep(.15,.45,length(hf))));
+    c=mix(c,ec,fillD(ed,.003));c+=pal(t*.15+.5)*lineG(ed,.006)*(.8+B);
+  }
+  for(int i=0;i<2;i++){float sx=i==0?-1.:1.;
+    vec2 a0=vec2(.03*sx,.09),a1=vec2(.07*sx,.2),a2=vec2((.15+sway)*sx,.33);
+    float ad=min(sdSeg(h,a0,a1),sdSeg(h,a1,a2));
+    c+=pal(.6+t*.05)*lineG(ad,.003)*1.1;c+=pal(t*.2)*lineG(length(h-a2),.01)*(.6+BT);
+  }
+}
+// consiglio dei mantidi
+vec3 sMantis(vec2 p){
+  vec2 P=rot(sTl)*p/min(R.x/R.y,1.);
+  float r=length(P),a=atan(P.y,P.x);
+  vec3 c=pal(r*.5+ST*.03)*.07;
+  c+=pal(a/PI*.5+ST*.05)*(1.-smoothstep(0.,.06,abs(sin(a*8.+r*4.-ST*.5))))*.1*smoothstep(.15,.9,r);
+  float n=floor(5.+sDn*4.),seg=2.*PI/n,aa=a+ST*.05,k=floor(aa/seg+.5),sa=aa-k*seg;
+  vec2 lp=vec2(r*sin(sa),r*cos(sa));
+  mantis(c,(lp-vec2(0.,.78))/.36,ST+k*1.7);
+  mantis(c,(P-vec2(0.,.08))/(.62+B*.03),ST*1.1);
+  return c;
+}
+// mille occhi
+vec3 sEyes(vec2 p){
+  p=rot(sTl+ST*.02)*p;
+  vec2 g=p*(2.2+sDn*4.)+vec2(ST*.05,ST*.03);
+  vec2 id=floor(g),f=fract(g)-.5;
+  float h=h21(id),h2=h21(id+7.3);
+  vec2 q=f+vec2(h-.5,h2-.5)*.22;
+  float w=.55+.25*h;
+  float op=smoothstep(.1,.6,.5+.5*sin(ST*(.5+h)+h*30.));
+  op=max(op,BT*step(.6,h2));
+  float eh=w*.42*op*(.6+sFl*.6);
+  vec3 bg=pal(h+ST*.03)*.06*(1.+fbm(g*2.)*2.);
+  return drawEye(q,w,max(eh,.004),h+ST*.04,bg,sin(ST*.7+h*9.),cos(ST*.5+h2*9.)*.6);
+}
+// foresta di funghi luminosi
+vec3 sShroom(vec2 p){
+  float asp=R.x/R.y,hw=.5*max(asp,1.);
+  vec2 P=rot(sTl*.3)*p/min(asp,1.);
+  vec3 c=pal(P.y*.4+ST*.02+.5)*.18*(1.+fbm(P*3.+vec2(ST*.05,0.)));
+  vec2 sg=P*14.+vec2(0.,-ST*.6);vec2 sid=floor(sg),sf=fract(sg)-.5;float sh=h21(sid);
+  c+=pal(sh+ST*.1)*lineG(length(sf+vec2(sin(ST+sh*20.)*.2,0.)),.05)*step(.75,sh)*(.4+H*1.5);
+  float vs=max(1.,1./asp);
+  float gy=-.42*mix(1.,vs*.85,step(1.01,vs))+.03*sin(P.x*5.+ST*.2);
+  c=mix(c,pal(.3+fbm(P*8.)*.3)*.12,1.-smoothstep(gy-.01,gy+.01,P.y));
+  int nm=4+int(sDn*4.);
+  for(int i=0;i<8;i++){if(i>=nm)break;
+    float fi=float(i),hh=h21(vec2(fi,3.1));
+    float x=((fi+.5)/float(nm)*2.-1.)*hw*.9+(hh-.5)*.08;
+    float sz=(.55+.6*hh)*(1.+.06*sin(ST*1.5+fi)+B*.08*(.5+hh))*mix(1.,1.35,clamp(vs-1.,0.,1.));
+    vec2 q=(P-vec2(x,gy))/sz;
+    float bend=.02*sin(fi+ST*.5);
+    float stem=sdSeg(q,vec2(0.),vec2(bend,.28))-(.04-clamp(q.y,0.,.28)*.03);
+    vec2 cq=q-vec2(bend,.28);
+    float cap=max(sdE(cq,vec2(.2,.14)),-cq.y);
+    float gills=max(sdE(cq,vec2(.19,.03)),cq.y);
+    c=mix(c,vec3(.85,.8,.75)*(.55+.45*pal(fi*.2+.5))*(.6+.4*sin(q.y*90.)),fillD(stem,.003));
+    vec3 capC=pal(hh+ST*.04+cq.y*2.)*(.75+.35*B);
+    vec2 sp=cq*vec2(1.,1.4)*14.;
+    float spd=length(fract(sp)-.5)-.18*step(.4,h21(floor(sp)+fi));
+    capC=mix(capC,vec3(1.,.95,.9),fillD(spd,.06));
+    c=mix(c,capC,fillD(cap,.003));
+    c=mix(c,pal(hh+.5)*.6*(.7+.3*sin(cq.x*120.)),fillD(gills,.003));
+    c+=pal(hh+ST*.04)*lineG(max(cap,0.),.008*(1.+B))*.3;
+  }
+  return c;
+}
+// fiore della vita e triangoli intrecciati
+vec3 sFlower(vec2 p){
+  vec2 P=p/min(R.x/R.y,1.);
+  float br=1.+.04*sin(ST*.8)+B*.05;
+  P=rot(sTl+ST*.03)*P/br;
+  float rr=.1+sDn*.06;
+  vec3 c=pal(length(P)*.6-ST*.05)*.06;
+  float dmin=1e3;
+  for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){
+    vec2 ce=(float(i)*vec2(1.,0.)+float(j)*vec2(.5,.8660254))*rr;
+    if(length(ce)>rr*(2.01+sCx*1.1))continue;
+    float d=abs(length(P-ce)-rr);
+    dmin=min(dmin,d);
+    c+=pal(length(ce)*2.+ST*.06+float(i+j)*.05)*lineG(d,.0025*(1.+B*.8))*.35;
+  }
+  float R1=rr*(3.+sCx*1.2);
+  c+=pal(ST*.08)*lineG(abs(length(P)-R1),.004)*.9;
+  c+=pal(ST*.08+.3)*lineG(abs(length(P)-R1-.03),.003)*.7;
+  for(int k=0;k<4;k++){float fk=float(k),s=(.55+fk*.12)*R1;
+    vec2 tp=rot(fk*PI/4.+ST*.05*(mod(fk,2.)*2.-1.))*P;
+    tp.y*=mod(fk,2.)>.5?1.:-1.;
+    float td=abs(sdTri(tp+vec2(0.,s*.6),vec2(s*.87,s*1.5)));
+    c+=pal(fk*.2+ST*.1)*lineG(td,.003)*.5*(.4+sFl);
+  }
+  c+=pal(ST*.2)*lineG(length(P),.02)*(.5+BT);
+  c+=pal(dmin*20.+ST*.1)*exp(-dmin*60.)*.15*(1.+sFl);
+  return c;
+}
+// serpenti di luce in spirale
+vec3 sSerp(vec2 p){
+  p=rot(sTl)*p;
+  float r=length(p)+1e-4,a=atan(p.y,p.x),u=log(r);
+  float n=floor(2.+sDn*4.),seg=2.*PI/n;
+  float v=a+u*(1.5+sCx*2.)-ST*.35;
+  float sv=mod(v,seg)-seg*.5;
+  float wv=seg*.32*(1.+.25*sin(u*3.-ST*2.+B));
+  float acr=sv/wv;
+  vec3 c=pal(u*.3-ST*.05)*.08*(1.+fbm(vec2(a*3.,u*2.)));
+  if(abs(acr)<1.){
+    float k=floor(v/seg);
+    float along=u*6.-ST*2.5+k*1.7;
+    vec2 sc=vec2(acr*2.5,along*1.2);
+    sc.x+=mod(floor(sc.y),2.)*.5;
+    float sd=length((fract(sc)-.5)*vec2(1.,1.4));
+    float shd=sqrt(max(0.,1.-acr*acr));
+    vec3 scl=pal(k*.3+along*.04+sd)*(.4+.8*(1.-smoothstep(.2,.5,sd)));
+    scl+=pal(k*.3+.5+ST*.1)*lineG(abs(acr),.08)*(1.+B)*.6;
+    c=scl*shd*1.2*(1.-smoothstep(.85,1.,abs(acr))*.5);
+  }
+  c*=smoothstep(0.,.15,r);
+  return c+pal(ST*.1)*lineG(r,.03)*(.4+BT);
+}
 void main(){
   vec2 p=(uv-.5)*vec2(R.x/R.y,1.);
   vec3 c;
   if(SC==0)c=sBloom(p);else if(SC==1)c=sDescent(p);else if(SC==2)c=sLimit(uv,p);else if(SC==3)c=sPlasma(p);
-  else if(SC==4)c=sHyper(p);else if(SC==5)c=sJulia(p);else if(SC==6)c=sMind(p);else c=sSpec(p);
+  else if(SC==4)c=sHyper(p);else if(SC==5)c=sJulia(p);else if(SC==6)c=sMind(p);else if(SC==7)c=sSpec(p);
+  else if(SC==8)c=sMother(p);else if(SC==9)c=sMantis(p);else if(SC==10)c=sEyes(p);else if(SC==11)c=sShroom(p);else if(SC==12)c=sFlower(p);else c=sSerp(p);
   c=pow(max(c,0.),vec3(1.5-sCt));
   o=vec4(c,1.);
 }`;
 const POST_FS=COMMON+`
 uniform sampler2D SCN,PRV;
 uniform vec2 TP;uniform float TA;
+uniform float fBrw,fCev;
 uniform float fKal,fTil,fTw,fLen,fSpin,fSli,fWar,fRip,fMir,fTr,fTrH,fFz,fFr,fCh,fHue,fRb,fSol,fPos,fGlo,fEdg,fHeat,fCha,fBr;
 vec2 mw2(vec2 v){return 1.-abs(mod(v,2.)-1.);}
 vec3 hueR(vec3 c,float a){const vec3 k=vec3(.57735);float ca=cos(a);return c*ca+cross(k,c)*sin(a)+k*dot(k,c)*(1.-ca);}
@@ -381,6 +588,7 @@ void main(){
   vec2 p=(uv-.5)*vec2(asp,1.);
   vec2 fp=(TP-.5)*vec2(asp,1.);
   if(TA>0.){vec2 dq=p-fp;float rq=length(dq);p=fp+rot(TA*(2.5+B*2.)*exp(-rq*5.))*dq*(1.-TA*.25*exp(-rq*4.));p-=fp*TA*.85;}
+  if(fBrw>0.){p+=(vec2(fbm(p*1.6+T*.12),fbm(p*1.6+5.2-T*.1))-.5)*fBrw*.22*(1.+.4*sin(T*.8));p*=1.+sin(T*.6)*.04*fBrw;}
   p*=1.-fBr*.18;
   p=rot(fSpin)*p;
   float r=length(p);
@@ -407,6 +615,9 @@ void main(){
   if(fSol>0.)c=mix(c,.5+.5*sin(c*PI*(2.+fSol*4.)+T),clamp(fSol,0.,1.));
   if(fPos>0.){float lv=mix(14.,2.,clamp(fPos,0.,1.));c=floor(c*lv+.5)/lv;}
   c=hueR(c,fHue);
+  if(fCev>0.){vec2 g=rot(T*.05)*((uv-.5)*vec2(asp,1.))*(8.+4.*sin(T*.1));vec2 hx=vec2(g.x*1.1547,g.y+g.x*.57735);vec2 hi=floor(hx),hf=fract(hx);
+    float e=min(min(hf.x,hf.y),min(1.-hf.x,1.-hf.y));float star=abs(sin(atan(hf.y-.5,hf.x-.5)*6.+T))*length(hf-.5);
+    c+=pal(hi.x*.1+hi.y*.07+T*.1)*(e*e/(e*e+.0009)*0.+.0009/(e*e+.0009)+.5*.0004/(star*star+.0004))*fCev*.35;}
   if(TA>0.){float rf=length((uv-.5)*vec2(asp,1.)-fp);c+=pal(T*.3+rf*3.)*exp(-rf*16.)*TA*(.45+B*.8);}
   vec2 C=mix(vec2(.5),TP,TA);
   vec2 q=rot(fFr)*((uv-C)*vec2(asp,1.))*(1.-fFz*.03-TA*.012);
@@ -541,7 +752,8 @@ const FD=new Uint8Array(1024),FT=new Uint8Array(512);
 const A={bass:0,mid:0,high:0,lvl:0,beat:0,'-':1};let bAvg=.1,lastBeat=0,beats=0;
 function beatHit(){lastBeat=T;A.beat=1;beats++;
   if(SRC==='tap'){const b=$('#tap');b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),90);}
-  if(S.auto&&beats%16===0)mutate();}
+  if(S.auto&&beats%16===0)mutate();
+  if(S.trip&&beats%32===0)nextTrip();}
 function analyse(dt){
   let rb=0,rm=0,rh=0,fresh=false;
   if(SRC==='tap'){
@@ -595,6 +807,7 @@ $('#sceneTiles').innerHTML=SCENES.map((s,i)=>`<button class="tile" data-i="${i}"
 $('#modeChips').innerHTML=MODES.map((m,i)=>`<button class="chip" data-i="${i}">${m}</button>`).join('');
 $('#pals').innerHTML=PALS.map((P,i)=>`<button data-i="${i}" style="background:${palCss(P)}" aria-label="${P.n}" title="${P.n}"></button>`).join('');
 $('#vibes').innerHTML=Object.keys(VIBES).map(n=>`<button class="tile" data-v="${n}"><b>${n}</b></button>`).join('')+'<button class="tile" data-v="*"><b>Caso</b><small>look a sorpresa</small></button>';
+$('#tripVibes').innerHTML=Object.keys(TRIPV).map(n=>`<button class="tile" data-v="${n}"><b>${n}</b></button>`).join('');
 $('#fxChips').innerHTML=FX.map(f=>`<button class="chip" data-k="${f.k}">${f.n}</button>`).join('');
 LOOK.forEach(d=>slider($('#lookSl'),d,S.look));
 slider($('#qualSl'),{k:'q',n:'Nitidezza',min:.35,max:1,d:.55},S.look);
@@ -605,7 +818,7 @@ function syncFx(){$$('#fxChips .chip').forEach(b=>b.classList.toggle('on',S.on.i
 function syncPal(){$$('#pals button').forEach(b=>b.classList.toggle('on',+b.dataset.i===S.pal));}
 function setScene(i){S.scene=(i+SCENES.length)%SCENES.length;syncScene();save();toast(SCENES[S.scene][0],1200);}
 function setPal(i){S.pal=i;syncPal();save();}
-function syncAll(){syncScene();syncFx();syncPal();$('#cOrig').classList.toggle('on',S.orig);$('#cDTouch').classList.toggle('on',S.dist.touch);$('#cDMon').classList.toggle('on',S.dist.mon);$('#cAuto').classList.toggle('on',S.auto);$('#bpm').textContent=bpm+' BPM';}
+function syncAll(){syncScene();syncFx();syncPal();$('#cOrig').classList.toggle('on',S.orig);$('#cDTouch').classList.toggle('on',S.dist.touch);$('#cDMon').classList.toggle('on',S.dist.mon);$('#cAuto').classList.toggle('on',S.auto);$('#cTrip').classList.toggle('on',S.trip);$('#bpm').textContent=bpm+' BPM';}
 
 // ================= FOTO, VIDEO, LOGO =================
 function stopVisual(){if(vidEl){vidEl.pause();vidEl=null;}}
@@ -667,6 +880,10 @@ $('#modeChips').onclick=e=>{const b=e.target.closest('.chip');if(b){S.mode=+b.da
 $('#pals').onclick=e=>{const b=e.target.closest('button');if(b)setPal(+b.dataset.i);};
 $('#vibes').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;const v=b.dataset.v;
   if(v==='*'){randomLook();return;}const p=VIBES[v];S.scene=p.scene;if(p.mode!=null)S.mode=p.mode;S.pal=p.pal;S.on=[...p.on];S.val=Object.assign({},p.val||{});syncAll();save();toast(v,1200);};
+function applyVibe(p,name){S.scene=p.scene;if(p.mode!=null)S.mode=p.mode;S.pal=p.pal;S.on=[...p.on];S.val=Object.assign({},p.val||{});syncAll();save();toast(name,1500);}
+function nextTrip(){const ks=Object.keys(TRIPV).filter(k=>k!=='Picco del trip');const i=ks.findIndex(k=>TRIPV[k].scene===S.scene);const n=ks[(i+1)%ks.length];applyVibe(TRIPV[n],'Viaggio: '+n);}
+$('#tripVibes').onclick=e=>{const b=e.target.closest('.tile');if(b)applyVibe(TRIPV[b.dataset.v],b.dataset.v);};
+$('#cTrip').onclick=()=>{S.trip=!S.trip;syncAll();save();if(S.trip){nextTrip();toast('Viaggio guidato: una visione nuova ogni 32 battiti',3000);}};
 $('#fxChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;S.on=S.on.includes(k)?S.on.filter(x=>x!==k):[...S.on,k];syncFx();save();};
 $('#fImg').addEventListener('change',e=>{e.target.files[0]&&loadVisual(e.target.files[0]);e.target.value='';});
 $('#fCam').addEventListener('change',e=>{e.target.files[0]&&loadVisual(e.target.files[0]);e.target.value='';});
@@ -716,7 +933,7 @@ function frame(now){
   {let amt=S.dist.amt,cut=S.dist.cut;if(S.dist.touch&&ptr.on){amt=ptr.y;cut=ptr.x;}if(distHold)amt=1;
    if(AC&&(Math.abs(amt-lAmt)>.01||Math.abs(cut-lCut)>.01)){applyDist(amt,200*Math.pow(100,cut));lAmt=amt;lCut=cut;$('#distH').textContent=amt>.02&&SRC!=='tap'?'Dist '+Math.round(amt*100)+'%':'';}}
   const k=1-Math.exp(-dt*4);
-  for(const f of FX){const tg=S.on.includes(f.k)?(S.val[f.k]??f.d):0,c=FXV[f.k]||0;FXV[f.k]=c+(tg-c)*k;}
+  for(const f of FX){const tg=S.on.includes(f.k)?(S.val[f.k]??f.d):0,c=FXV[f.k]||0;FXV[f.k]=c+(tg-c)*k;if(!tg&&FXV[f.k]<.004)FXV[f.k]=0;}
   const P=PALS[S.pal],kp=1-Math.exp(-dt*2.5);for(const n of 'abcd')for(let j=0;j<3;j++)PC[n][j]+=(P[n][j]-PC[n][j])*kp;
   const L=S.look;ST+=dt*L.speed*(1+(A.bass*1.4+A.mid*.4)*L.react);
   spinA+=dt*fv('spin')*2;hueA+=dt*fv('hue')*2.5;
@@ -737,7 +954,7 @@ function frame(now){
   f1(P_post,'fSli',c1(fv('sli')));f1(P_post,'fWar',fv('war'));f1(P_post,'fRip',fv('rip'));f1(P_post,'fMir',fv('mir'));
   f1(P_post,'fTr',Math.min(.985,fv('tr')));f1(P_post,'fTrH',.015+(FXV.hue||0)*.05);f1(P_post,'fFz',fv('fz')*1.5);f1(P_post,'fFr',0);
   f1(P_post,'fCh',fv('ch'));f1(P_post,'fHue',hueA);f1(P_post,'fRb',fv('rb'));f1(P_post,'fSol',fv('sol'));f1(P_post,'fPos',0);
-  f1(P_post,'fGlo',fv('glo'));f1(P_post,'fEdg',fv('edg'));f1(P_post,'fHeat',.3*S.look.master);f1(P_post,'fCha',0);f1(P_post,'fBr',c1(fv('br')));f2(P_post,'TP',tpx,tpy);f1(P_post,'TA',ta);draw();
+  f1(P_post,'fGlo',fv('glo'));f1(P_post,'fEdg',fv('edg'));f1(P_post,'fHeat',.3*S.look.master);f1(P_post,'fCha',0);f1(P_post,'fBr',c1(fv('br')));f2(P_post,'TP',tpx,tpy);f1(P_post,'TA',ta);f1(P_post,'fBrw',fv('brw'));f1(P_post,'fCev',c1(fv('cev')));draw();
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.useProgram(P_blit);common(P_blit);
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,T_fb[w]);i1(P_blit,'SRC',1);
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,T_logo);i1(P_blit,'LOGO',2);
