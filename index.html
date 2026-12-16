@@ -964,6 +964,10 @@ function frame(now){
 }
 document.body.classList.add('hideui');
 syncAll();
+// link diretti alle visioni: .../pulse/#madre, #mantidi, #occhi, #funghi, #fiore, #serpenti, #picco
+const SLUG={madre:'La Madre',mantidi:'Mantidi',occhi:'Mille occhi',funghi:'Funghi',fiore:'Fiore della vita',serpenti:'Serpenti',picco:'Picco del trip'};
+function fromHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase();}catch(e){}const k=SLUG[h];if(k)applyVibe(TRIPV[k],k);}
+fromHash();addEventListener('hashchange',fromHash);
 requestAnimationFrame(frame);
 window.__pulse={A,setScene,tapMode,tap,src:()=>SRC,q:()=>S.look.q,ptr,dist:()=>({amt:lAmt,drv:FXDRV&&FXDRV.gain.value,wet:FXWET&&FXWET.gain.value,spk:FXSPK&&FXSPK.gain.value})};
 })();
