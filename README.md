@@ -8,7 +8,7 @@ Sorgenti: foto e video dalla libreria, brani da File, microfono, demo, tap tempo
 
 ## Scene base in stile UON
 
-Quattro scene originali ispirate allo stile UON Visuals: perle di vetro, tubi al neon, nastri di vetro in un tunnel, portale frattale scolpito. Ognuna ha due look, con un link diretto:
+Quattro scene originali in 3D (raymarching) ispirate allo stile UON Visuals: tunnel di perle di vetro, labirinto di tubi al neon cromati, tunnel di bacchette di vetro, portale frattale scolpito. Ognuna ha due look, con un link diretto:
 
 | Look | Link |
 |---|---|

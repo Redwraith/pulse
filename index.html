@@ -224,21 +224,21 @@ const VIBES={
  'Julia lisergica':{scene:5,pal:1,on:['tr','tw','rb','hue','glo']},
  'Calmo':{scene:3,pal:10,on:['tr','hue','war'],val:{tr:.6,hue:.15,war:.2}}};
 const TRIPV={
- 'Perle di vetro':{scene:8,pal:0,on:['tr','glo','ch','br','hue'],val:{tr:.5,glo:.35,ch:.25,br:.3,hue:.12},sp:{cx:.5,dn:.5,fl:.5}},
- 'Perle in volo':{scene:8,pal:4,on:['tr','tw','glo','ch'],val:{tr:.6,tw:.25,glo:.35,ch:.3},sp:{cx:.85,dn:.85,fl:.35,sp:1.4}},
- 'Labirinto al neon':{scene:9,pal:1,on:['tr','glo','ch','br'],val:{tr:.5,glo:.35,ch:.3,br:.25},sp:{cx:.5,dn:.5,fl:.5}},
- 'Tuffo nei tubi':{scene:9,pal:10,on:['tr','fz','glo','hue'],val:{tr:.6,fz:.3,glo:.4,hue:.15},sp:{cx:.9,dn:.3,fl:.75,sp:1.3}},
- 'Vortice di nastri':{scene:10,pal:5,on:['tr','glo','ch','br'],val:{tr:.55,glo:.3,ch:.25,br:.3},sp:{cx:.5,dn:.5,fl:.5}},
- 'La lunga via':{scene:10,pal:4,on:['tr','glo','br','hue'],val:{tr:.6,glo:.35,br:.35,hue:.2},sp:{cx:.2,dn:.85,fl:.8,sp:1.6}},
- 'Portale ascendente':{scene:11,pal:8,on:['tr','glo','ch'],val:{tr:.45,glo:.3,ch:.2},sp:{cx:.4,dn:.5,fl:.5}},
- 'Volo nel portale':{scene:11,pal:2,on:['tr','glo','hue','br'],val:{tr:.55,glo:.35,hue:.2,br:.25},sp:{cx:.75,dn:.75,fl:.35,sp:1.5}}};
+ 'Perle di vetro':{scene:8,pal:0,on:['tr','glo','ch','br','hue'],val:{tr:.4,glo:.35,ch:.25,br:.3,hue:.12},sp:{cx:.5,dn:.5,fl:.5}},
+ 'Perle in volo':{scene:8,pal:4,on:['tr','tw','glo','ch'],val:{tr:.4,tw:.25,glo:.35,ch:.3},sp:{cx:.85,dn:.85,fl:.35,sp:1.4}},
+ 'Labirinto al neon':{scene:9,pal:0,on:['tr','glo','ch','br'],val:{tr:.4,glo:.35,ch:.3,br:.25},sp:{cx:.5,dn:.5,fl:.5}},
+ 'Tuffo nei tubi':{scene:9,pal:10,on:['tr','fz','glo','hue'],val:{tr:.4,fz:.2,glo:.4,hue:.15},sp:{cx:.9,dn:.3,fl:.75,sp:1.3}},
+ 'Vortice di nastri':{scene:10,pal:5,on:['tr','glo','ch','br'],val:{tr:.4,glo:.3,ch:.25,br:.3},sp:{cx:.5,dn:.5,fl:.5}},
+ 'La lunga via':{scene:10,pal:4,on:['tr','glo','br','hue'],val:{tr:.4,glo:.35,br:.35,hue:.2},sp:{cx:.2,dn:.85,fl:.8,sp:1.6}},
+ 'Portale ascendente':{scene:11,pal:8,on:['tr','glo','ch'],val:{tr:.4,glo:.3,ch:.2},sp:{cx:.4,dn:.5,fl:.5}},
+ 'Volo nel portale':{scene:11,pal:2,on:['tr','glo','hue','br'],val:{tr:.4,glo:.35,hue:.2,br:.25},sp:{cx:.75,dn:.75,fl:.35,sp:1.5}}};
 const LOOK=[{k:'master',n:'Intensità',min:0,max:2,d:1},{k:'react',n:'Reattività',min:0,max:2.5,d:1},{k:'speed',n:'Velocità',min:0,max:3,d:1}];
 
 // ================= STATO =================
-const DEF={ver:3,scene:8,mode:0,pal:0,on:['tr','glo','ch','br','hue'],val:{tr:.5,glo:.35,ch:.25,br:.3,hue:.12},sp:{},look:{master:1,react:1,speed:1,q:.55},orig:true,bpm:120,auto:false,trip:false,dist:{amt:0,cut:1,touch:false,mon:false}};
+const DEF={ver:4,scene:8,mode:0,pal:0,on:['tr','glo','ch','br','hue'],val:{tr:.4,glo:.35,ch:.25,br:.3,hue:.12},sp:{},look:{master:1,react:1,speed:1,q:.55},orig:true,bpm:120,auto:false,trip:false,dist:{amt:0,cut:1,touch:false,mon:false}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=clone(DEF);
-try{const s=JSON.parse(localStorage.getItem('pulse.ios.v1')||'null');if(s){S=Object.assign(clone(DEF),s);S.look=Object.assign({},DEF.look,s.look||{});S.dist=Object.assign({},DEF.dist,s.dist||{});S.on=(S.on||[]).filter(k=>FXI[k]);S.scene=Math.max(0,Math.min(SCENES.length-1,S.scene|0));if(s.ver!==3){S.ver=3;S.scene=8;S.pal=0;S.on=[...DEF.on];S.val=clone(DEF.val);S.sp={};S.trip=false;}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('pulse.ios.v1')||'null');if(s){S=Object.assign(clone(DEF),s);S.look=Object.assign({},DEF.look,s.look||{});S.dist=Object.assign({},DEF.dist,s.dist||{});S.on=(S.on||[]).filter(k=>FXI[k]);S.scene=Math.max(0,Math.min(SCENES.length-1,S.scene|0));if(s.ver!==4){S.ver=4;S.scene=8;S.pal=0;S.on=[...DEF.on];S.val=clone(DEF.val);S.sp={};S.trip=false;}}}catch(e){}
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('pulse.ios.v1',JSON.stringify(S))}catch(e){}},300);}
 
 // ================= WEBGL =================
@@ -376,104 +376,132 @@ vec3 sSpec(vec2 p){
   return c+pal(ST*.05+.5)*(1.-smoothstep(0.,r0,r))*(.2+B*1.5)*.6;
 }
 float lineG(float d,float w){return w*w/(d*d+w*w);}
-// ---- stile UON: perle di vetro, tubi al neon, nastri di vetro, portale scolpito ----
-vec3 gls(vec3 n,vec3 base,float t){
-  vec3 Lg=normalize(vec3(-.45,.6,.65));
-  float df=max(dot(n,Lg),0.);
-  float sp=pow(max(dot(reflect(-Lg,n),vec3(0.,0.,1.)),0.),40.);
-  float fr=pow(1.-clamp(n.z,0.,1.),2.2);
-  return base*(.15+.85*df)+pal(t+n.x*.4-n.y*.3)*fr*.85+sp*1.2;
+// ---- stile UON in 3D: perle di vetro, tubi al neon, nastri di vetro, portale frattale ----
+// ambiente cromato a bande nette: e' quello che fa sembrare vetro e cromo "liquidi"
+vec3 envC(vec3 r,float t){
+  float a=atan(r.x,r.z);
+  float k=r.y*2.2+.35*sin(a*3.+t*.7)+t*.05;
+  float ln=smoothstep(.03,.14,abs(fract(k*1.6)-.5));
+  return pal(k)*(.35+.8*ln)*(.5+.7*smoothstep(-.5,.8,r.y));
 }
-float cov1(float d){float w=fwidth(d)*1.2+1e-4;return 1.-smoothstep(1.-w,1.,d);}
-// perle di vetro su un toro che si piega in se stesso
+vec3 glass(vec3 n,vec3 rd,vec3 base,float t,float metal){
+  vec3 rf=reflect(rd,n),Lg=normalize(vec3(-.4,.65,-.65));
+  float fr=pow(1.-max(dot(-rd,n),0.),3.);
+  float df=max(dot(n,Lg),0.),sp=pow(max(dot(rf,Lg),0.),50.);
+  vec3 e=envC(rf,t);
+  return base*(.12+.55*df)*(1.-metal*.6)+mix(e*(.25+.75*fr),e*base*1.7,metal)+sp*1.4;
+}
+float h31(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+
+// --- perle di vetro: un tunnel attorcigliato che si piega, specchiato in due vortici
+float beadD(vec3 p,out vec2 bid){
+  float vm=atan(p.y,p.x),rq=length(p.xy);
+  float rr=1.+.22*sin(vm*3.+p.z*.6+ST*.3)*(.3+sCx);
+  float NV=floor(22.+sDn*22.),cv=6.2831853/NV,cz=cv*1.6;
+  float v=vm+p.z*(.3+.4*sCx);
+  float iv=floor(v/cv),iz=floor(p.z/cz);
+  bid=vec2(mod(iv,NV),iz);
+  float e=fft(fract(h21(bid)*.7)*.4);
+  vec3 l=vec3(p.z-(iz+.5)*cz,(v-(iv+.5)*cv)*rr,rq-rr);
+  float br=cv*rr*(.31+.06*sFl)*(1.+.2*e+.12*BT);
+  l.x=max(abs(l.x)-br*.9,0.);
+  return min((length(l)-br)*.6,rr+.05-rq);
+}
 vec3 sBeads(vec2 p){
-  p=rot(sTl)*p;
-  vec2 q=p;q.x=abs(q.x)-(.2+.2*sCx)*min(1.,R.x/R.y);
-  q=rot(ST*.12+B*.25)*q;
-  float r=length(q),a=atan(q.y,q.x),lr=-log(r+1e-3);
-  a+=sin(lr*1.5+ST*.5)*(.3+.6*sCx)+.25*sin(r*5.-ST*.7);
-  float na=floor(24.+sDn*24.);
-  vec2 g=vec2(a/(2.*PI)*na,lr*na/(2.*PI)+ST*1.1);
-  g.x+=.5*sin(g.y*.2+ST*.6);
-  vec2 id=floor(g),f=fract(g)-.5;
-  id.x=mod(id.x,na);
-  float h=h21(id+.5),e=fft(fract(h*.61)*.45);
-  float rad=min(.48,.36+.08*sFl+.06*e+.04*BT);
-  float d=length(f)/rad;
-  vec3 base=pal(.35*sin(6.2831*id.x/na)+id.y*.04+h*.08+ST*.02);
-  vec3 n=normalize(vec3(f/rad,sqrt(max(0.,1.-min(d*d,1.)))));
-  vec3 c=mix(base*.12*exp(-(d-1.)*2.),gls(n,base,id.y*.04+ST*.04)*(.9+e),cov1(d));
-  c=mix(c,base*.5,smoothstep(.3,.9,fwidth(g.y)*1.5));
-  return c;
+  p=rot(sTl)*p;p.x=abs(p.x)-(.3+.12*sCx)*min(1.,R.x/R.y);
+  vec2 pr=rot(ST*.06)*p;
+  vec3 ro=vec3(0.,0.,ST*.7),rd=normalize(vec3(pr,.7));
+  float t=.02,d;vec2 bid;int i;
+  for(i=0;i<72;i++){d=beadD(ro+rd*t,bid);if(d<.0005*t||t>16.)break;t+=d;}
+  vec3 pos=ro+rd*t;vec2 b2;vec2 e=vec2(.0015,0.);
+  vec3 n=normalize(vec3(beadD(pos+e.xyy,b2)-beadD(pos-e.xyy,b2),beadD(pos+e.yxy,b2)-beadD(pos-e.yxy,b2),beadD(pos+e.yyx,b2)-beadD(pos-e.yyx,b2)));
+  float NV=floor(22.+sDn*22.);
+  float rr=1.+.22*sin(atan(pos.y,pos.x)*3.+pos.z*.6+ST*.3)*(.3+sCx);
+  bool wall=length(pos.xy)>rr+.03;
+  vec3 base=pal(.45*sin(6.2831*bid.x/NV*2.)+bid.y*.045+h21(bid)*.06+ST*.02);
+  vec3 Lg=normalize(vec3(-.4,.65,-.65)),rf=reflect(rd,n);float fr=pow(1.-max(dot(-rd,n),0.),3.);
+  vec3 c=wall?base*.05:base*(.2+.8*max(dot(n,Lg),0.))+envC(rf,bid.y*.03+ST*.05)*fr*.7+pow(max(dot(rf,Lg),0.),60.)*1.5+base*.45*pow(max(dot(-rd,n),0.),3.);
+  return c*exp(-t*.12);
 }
-// tubi al neon che si piegano in un labirinto
+
+// --- tubi al neon a fasci, che si piegano in un labirinto 3D (truchet)
+float pipeD(vec3 p,out vec3 inf){
+  p=p*(.45+.35*sDn)+.1*sin(p.yzx*1.3+ST*.5);
+  vec3 id=floor(p),f=fract(p)-.5;
+  float h=h31(id);
+  if(h<.5)f.x=-f.x;if(fract(h*7.)<.5)f.y=-f.y;if(fract(h*13.)<.5)f.z=-f.z;
+  vec2 q1=vec2(length(f.xy-.5)-.5,f.z),q2=vec2(length(f.yz-vec2(-.5,.5))-.5,f.x),q3=vec2(length(f.xz+.5)-.5,f.y);
+  vec2 q=q1;float w=0.;
+  if(dot(q2,q2)<dot(q,q)){q=q2;w=1.;}if(dot(q3,q3)<dot(q,q)){q=q3;w=2.;}
+  float sp=.085+.03*sFl,sr=.028+.012*sFl;
+  float k=clamp(floor(q.x/sp+.5),-1.,1.);
+  inf=vec3(k,w,h);
+  return length(q-vec2(k*sp,0.))-sr;
+}
 vec3 sPipes(vec2 p){
   p=rot(sTl)*p;p.x=abs(p.x);
-  float r=length(p),a=atan(p.y,p.x);
-  float N=floor(10.+sDn*14.)*2.;
-  float z=.5/(r+.02)+ST*1.1;
-  vec2 q=vec2(a/(2.*PI)*N,z*N*.16);
-  float bd=.5+sCx;
-  q.x+=.45*sin(q.y*.45+ST*.6)*bd;
-  q.y+=.45*sin(6.2831*q.x/N*2.+ST*.4)*bd;
-  vec2 id=floor(q),f=fract(q)-.5;id.x=mod(id.x,N);
-  float fl=h21(id+7.)>.5?-1.:1.;f.x*=fl;
-  vec2 a1=f-.5,a2=f+.5;float l1=length(a1),l2=length(a2),d1=abs(l1-.5),d2=abs(l2-.5);
-  bool o=d1<d2;vec2 v=o?a1:a2;float l=o?l1:l2,d=min(d1,d2);
-  vec2 dir=v/max(l,1e-4)*sign(l-.5);dir.x*=fl;
-  float w=.13+.1*sFl,s=d/w;
-  float hh=h21(id+(o?.3:.7)),e=fft(hh*.5);
-  vec3 base=pal(q.y*.035+.25*sin(6.2831*q.x/N)+s*.2+hh*.06+ST*.04);
-  float st=.6+.4*cos(min(s,1.)*PI*(3.+floor(sCx*4.)));
-  vec3 n=normalize(vec3(dir*min(s,1.),sqrt(max(0.,1.-s*s))));
-  vec3 c=mix(base*.1*exp(-(s-1.)*1.5),gls(n,base*st,q.y*.03+ST*.05)*(1.+.7*e),cov1(s));
-  c=mix(c,base*.22,smoothstep(.25,.9,fwidth(q.y)*1.3));
-  return c+pal(ST*.1+.5)*exp(-r*24.)*(.2+.7*B);
+  vec3 ro=vec3(0.,0.,ST*1.2);
+  vec3 rd=normalize(vec3(p,.75));
+  rd.xy=rot(ST*.08)*rd.xy;rd.xz=rot(sin(ST*.1)*.25)*rd.xz;
+  float t=.02,d,gl=0.;vec3 inf;int i;
+  for(i=0;i<64;i++){d=pipeD(ro+rd*t,inf);gl+=exp(-d*40.)*.012;if(d<.001*t||t>16.)break;t+=d*.8/(.45+.35*sDn);}
+  vec3 pos=ro+rd*t;vec3 i2;vec2 e=vec2(.0015,0.);
+  vec3 n=normalize(vec3(pipeD(pos+e.xyy,i2)-pipeD(pos-e.xyy,i2),pipeD(pos+e.yxy,i2)-pipeD(pos-e.yxy,i2),pipeD(pos+e.yyx,i2)-pipeD(pos-e.yyx,i2)));
+  vec3 base=pal(inf.z*.5+inf.x*.12+pos.z*.04+ST*.03);
+  vec3 c=t<16.?glass(n,rd,base,pos.z*.06+inf.z,.7)*(1.+.6*fft(inf.z*.5)):vec3(0.);
+  return c*exp(-t*.13)+pal(ST*.05+.3)*gl*(.5+B);
 }
-// nastri di vetro che girano in un tunnel senza fine
+
+// --- nastri di vetro elicoidali in un tunnel senza fine
+float rodD(vec3 p,out float rid){
+  float r=length(p.xy),a=atan(p.y,p.x),best=1e3;
+  float N=floor(12.+sDn*8.),tw=.03+.12*sCx;
+  for(int L=0;L<2;L++){
+    float fl=float(L);
+    float aa=a+p.z*tw*(mod(fl,2.)*2.-1.)+ST*.06*(1.+fl);
+    float sec=6.2831853/N,k=floor(aa/sec+.5);
+    vec2 cs=vec2(r-(.85+fl*.5),(aa-k*sec)*r);
+    float d=length(cs*vec2(.5,1.))-(.1+.04*sFl);
+    if(d<best){best=d;rid=mod(k,N)+fl*50.;}
+  }
+  return best;
+}
 vec3 sTwirl(vec2 p){
-  p=rot(sTl+ST*.05)*p;
-  float r=length(p),a=atan(p.y,p.x);
-  float z=.28/(r+.008)+ST*1.6;
-  float nb=floor(16.+sDn*26.),tw=.6+1.1*sCx;
-  float v=a/(2.*PI)*nb+z*tw+.35*sin(z*.35+ST*.6);
-  float id=mod(floor(v),nb),s=fract(v)*2.-1.;
-  float h=h21(vec2(id,2.3)),e=fft(h*.4);
-  float tz=cos(z*.9+h*6.2831);
-  float wd=(.8+.18*sFl)*(.82+.18*abs(tz)),sa=abs(s)/wd;
-  vec2 tg=vec2(-sin(a),cos(a));
-  vec3 n=normalize(vec3(tg*clamp(s/wd,-1.,1.),.6*sqrt(max(0.,1.-min(sa*sa,1.)))));
-  vec3 base=pal(h*.5+z*.015+ST*.03);
-  float sk=(.7+.3*sin(z*2.5+h*20.))*(.65+.35*cos(s/wd*PI*3.));
-  vec3 c=mix(base*.12,gls(n,base*sk,h+z*.02)*(.85+e*.8)*(.8+.2*tz),cov1(sa));
-  float fw=fwidth(z)*tw+nb/(R.y*6.2831*max(r,1e-3));
-  c=mix(c,base*.5,smoothstep(.3,1.,fw));
-  return c+pal(ST*.1+.5)*exp(-r*22.)*(.3+.9*B);
+  p=rot(sTl)*p;
+  vec3 ro=vec3(0.,0.,ST*1.4),rd=normalize(vec3(p,.85));
+  rd.xy=rot(ST*.1)*rd.xy;
+  float t=.02,d,rid;int i;
+  for(i=0;i<56;i++){d=rodD(ro+rd*t,rid);if(d<.001*t||t>25.)break;t+=d*.6;}
+  vec3 pos=ro+rd*t;float r2;vec2 e=vec2(.0015,0.);
+  vec3 n=normalize(vec3(rodD(pos+e.xyy,r2)-rodD(pos-e.xyy,r2),rodD(pos+e.yxy,r2)-rodD(pos-e.yxy,r2),rodD(pos+e.yyx,r2)-rodD(pos-e.yyx,r2)));
+  float h=h21(vec2(rid,1.7));
+  vec3 base=pal(h*.7+pos.z*.02+ST*.02);
+  vec3 c=t<25.?glass(n,rd,base,h+pos.z*.05,.45)*(1.+.7*fft(h*.4)):envC(rd,ST*.1)*.12;
+  c=mix(c,pal(ST*.05+.5)*.4,1.-exp(-t*.2));
+  return c+pal(ST*.08+.5)*exp(-length(p)*12.)*(.3+B);
 }
-// frattale scolpito che sale nello spazio (sezione di un mandelbox)
+
+// --- frattale scolpito (sezione di un mandelbox) che sale nello spazio
 vec3 sPortal(vec2 p){
-  p=rot(sTl+ST*.02)*p;
-  float zm=mix(1.5,2.4,.5+.5*sin(ST*.05))*(1.15-.3*sDn);
-  vec2 c=p*zm+vec2(0.,.12*sin(ST*.031));
+  p=rot(sTl)*p;
+  float zm=mix(1.05,1.6,.5+.5*sin(ST*.045))*(1.15-.3*sDn);
+  vec2 c=p*zm+vec2(0.,.1*sin(ST*.031));
   float S=-2.5+.1*sin(ST*.07)-.15*sCx+.03*B;
   vec2 z=c;float dr=1.,tr=9.;
   for(int i=0;i<10;i++){
     z=clamp(z,-1.,1.)*2.-z;
     float r2=dot(z,z);
     if(r2<.25){z*=4.;dr*=4.;}else if(r2<1.){z/=r2;dr/=r2;}
-    z=z*S+c;dr=dr*abs(S)+1.;
-    tr=min(tr,length(z));
+    z=z*S+c;dr=dr*abs(S)+1.;tr=min(tr,length(z));
   }
   float d=length(z)/abs(dr);
   float hg=clamp(log(d*40.+1.)*.4,0.,2.);
-  vec3 n=normalize(vec3(-dFdx(hg)*R.y*.01,-dFdy(hg)*R.y*.01,1.));
-  vec3 base=pal(tr*.3+hg*.45+ST*.02);
-  vec3 Lg=normalize(vec3(-.45,.6,.65));
-  float df=max(dot(n,Lg),0.),sp=pow(max(dot(reflect(-Lg,n),vec3(0.,0.,1.)),0.),30.);
-  vec3 col=base*(.15+.85*df)+sp*.6+pal(tr*.2+.5)*pow(1.-n.z,2.)*.4;
-  float thr=.006+.01*sFl;
-  float vd=smoothstep(thr,thr*2.5,d);
-  return mix(col*(1.+.4*B),pal(tr*.3+.5)*.12*exp(-d*20.),vd);
+  vec3 n=normalize(vec3(-dFdx(hg)*R.y*.012,-dFdy(hg)*R.y*.012,-1.));
+  vec3 rd=normalize(vec3(p*.6,1.));
+  vec3 base=pal(tr*.3+hg*.4+ST*.02);
+  vec3 col=glass(n,rd,base,tr*.4+hg+ST*.03,.3)*(.6+.9*smoothstep(0.,1.2,hg));
+  float thr=.006+.01*sFl,vd=smoothstep(thr,thr*2.5,d);
+  return mix(col*(1.+.4*B),pal(tr*.3+.5)*.1*exp(-d*20.),vd);
 }
 void main(){
   vec2 p=(uv-.5)*vec2(R.x/R.y,1.);
