@@ -6,14 +6,17 @@ Apri https://redwraith.github.io/pulse/ in Safari, tocca Condividi → «Aggiung
 
 Sorgenti: foto e video dalla libreria, brani da File, microfono, demo, tap tempo per seguire Spotify o Apple Music.
 
-## Link diretti alle visioni
+## Scene base in stile UON
 
-| Visione | Link |
+Quattro scene originali ispirate allo stile UON Visuals: perle di vetro, tubi al neon, nastri di vetro in un tunnel, portale frattale scolpito. Ognuna ha due look, con un link diretto:
+
+| Look | Link |
 |---|---|
-| La Madre | https://redwraith.github.io/pulse/#madre |
-| Mantidi | https://redwraith.github.io/pulse/#mantidi |
-| Mille occhi | https://redwraith.github.io/pulse/#occhi |
-| Funghi | https://redwraith.github.io/pulse/#funghi |
-| Fiore della vita | https://redwraith.github.io/pulse/#fiore |
-| Serpenti | https://redwraith.github.io/pulse/#serpenti |
-| Picco del trip | https://redwraith.github.io/pulse/#picco |
+| Perle di vetro | https://redwraith.github.io/pulse/#perle |
+| Perle in volo | https://redwraith.github.io/pulse/#perle2 |
+| Labirinto al neon | https://redwraith.github.io/pulse/#neon |
+| Tuffo nei tubi | https://redwraith.github.io/pulse/#neon2 |
+| Vortice di nastri | https://redwraith.github.io/pulse/#vortice |
+| La lunga via | https://redwraith.github.io/pulse/#vortice2 |
+| Portale ascendente | https://redwraith.github.io/pulse/#portale |
+| Volo nel portale | https://redwraith.github.io/pulse/#portale2 |
