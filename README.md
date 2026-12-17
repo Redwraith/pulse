@@ -6,17 +6,17 @@ Apri https://redwraith.github.io/pulse/ in Safari, tocca Condividi → «Aggiung
 
 Sorgenti: foto e video dalla libreria, brani da File, microfono, demo, tap tempo per seguire Spotify o Apple Music.
 
-## Scene base in stile UON
+## Scene (solo stile UON)
 
-Quattro scene originali in 3D (raymarching) ispirate allo stile UON Visuals: tunnel di perle di vetro, labirinto di tubi al neon cromati, tunnel di bacchette di vetro, portale frattale scolpito. Ognuna ha due look, con un link diretto:
+Otto scene originali ispirate ai lavori di UON Visuals, con dissolvenza fluida fra una e l'altra e senza effetti specchio. Ogni scena ha un link diretto:
 
-| Look | Link |
-|---|---|
-| Perle di vetro | https://redwraith.github.io/pulse/#perle |
-| Perle in volo | https://redwraith.github.io/pulse/#perle2 |
-| Labirinto al neon | https://redwraith.github.io/pulse/#neon |
-| Tuffo nei tubi | https://redwraith.github.io/pulse/#neon2 |
-| Vortice di nastri | https://redwraith.github.io/pulse/#vortice |
-| La lunga via | https://redwraith.github.io/pulse/#vortice2 |
-| Portale ascendente | https://redwraith.github.io/pulse/#portale |
-| Volo nel portale | https://redwraith.github.io/pulse/#portale2 |
+| Scena | Link | Secondo look |
+|---|---|---|
+| Toro di perle | https://redwraith.github.io/pulse/#perle | #perle2 |
+| Labirinto al neon | https://redwraith.github.io/pulse/#neon | #neon2 |
+| Tunnel vortice | https://redwraith.github.io/pulse/#vortice | #vortice2 |
+| Portale ascendente | https://redwraith.github.io/pulse/#portale | #portale2 |
+| Tunnel a scacchi | https://redwraith.github.io/pulse/#scacchi | |
+| Tubi arcobaleno | https://redwraith.github.io/pulse/#arcobaleno | |
+| Wormhole al neon | https://redwraith.github.io/pulse/#wormhole | |
+| Cornici al neon | https://redwraith.github.io/pulse/#cornici | |
