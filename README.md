@@ -6,17 +6,19 @@ Apri https://redwraith.github.io/pulse/ in Safari, tocca Condividi → «Aggiung
 
 Sorgenti: foto e video dalla libreria, brani da File, microfono, demo, tap tempo per seguire Spotify o Apple Music.
 
-## Scene (solo stile UON)
+## Trippy Visual Playlist
 
-Otto scene originali ispirate ai lavori di UON Visuals, con dissolvenza fluida fra una e l'altra e senza effetti specchio. Ogni scena ha un link diretto:
+50 visual originali in 5 categorie, uno dopo l'altro a tempo di musica, sempre ad almeno 1080 punti sul lato corto.
 
-| Scena | Link | Secondo look |
-|---|---|---|
-| Toro di perle | https://redwraith.github.io/pulse/#perle | #perle2 |
-| Labirinto al neon | https://redwraith.github.io/pulse/#neon | #neon2 |
-| Tunnel vortice | https://redwraith.github.io/pulse/#vortice | #vortice2 |
-| Portale ascendente | https://redwraith.github.io/pulse/#portale | #portale2 |
-| Tunnel a scacchi | https://redwraith.github.io/pulse/#scacchi | |
-| Tubi arcobaleno | https://redwraith.github.io/pulse/#arcobaleno | |
-| Wormhole al neon | https://redwraith.github.io/pulse/#wormhole | |
-| Cornici al neon | https://redwraith.github.io/pulse/#cornici | |
+| Link | Cosa apre |
+|---|---|
+| [#playlist](https://redwraith.github.io/pulse/#playlist) | tutti i 50 visual |
+| [#playlist-1](https://redwraith.github.io/pulse/#playlist-1) | Vetro liquido (8) |
+| [#playlist-2](https://redwraith.github.io/pulse/#playlist-2) | Labirinti al neon (9) |
+| [#playlist-3](https://redwraith.github.io/pulse/#playlist-3) | Tunnel ipnotici (6) |
+| [#playlist-4](https://redwraith.github.io/pulse/#playlist-4) | Fiori e frattali (8) |
+| [#playlist-5](https://redwraith.github.io/pulse/#playlist-5) | Nuvole di punti (19) |
+
+Ogni visual ha anche un link suo, per esempio `#perle`, `#neon`, `#vortice`, `#portale`, `#loto`, `#pagoda`, `#vicolo`.
+
+Grafica scritta da zero (shader e nuvole di punti generate dal codice): nessun video, scansione o opera di altri artisti.
