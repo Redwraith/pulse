@@ -21,4 +21,10 @@ Sorgenti: foto e video dalla libreria, brani da File, microfono, demo, tap tempo
 
 Ogni visual ha anche un link suo, per esempio `#perle`, `#neon`, `#vortice`, `#portale`, `#loto`, `#pagoda`, `#vicolo`.
 
+## Luci lampeggianti e privacy
+
+Pulse contiene luci e colori che cambiano in fretta: non usarlo se soffri di epilessia fotosensibile. «Riduci i lampeggi», nella schermata iniziale, attenua gli sbalzi di luce ma non è una garanzia medica.
+
+Brani, foto, video e microfono restano sul telefono: Pulse non li invia e non li salva, e non usa cookie né statistiche.
+
 Grafica scritta da zero (shader e nuvole di punti generate dal codice): nessun video, scansione o opera di altri artisti.
