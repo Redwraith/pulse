@@ -44,6 +44,7 @@ body.hideui #bar{transform:translateY(30px)}
 #tap{position:fixed;left:16px;bottom:calc(var(--sb) + 92px);width:78px;height:78px;border-radius:50%;border:2px solid var(--ac);background:rgba(255,43,214,.2);color:#fff;font:800 15px/1 -apple-system,system-ui,sans-serif;z-index:4;touch-action:manipulation}
 #bPausa{position:fixed;left:16px;bottom:calc(var(--sb) + 92px);width:78px;height:78px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.42);color:#fff;font:800 24px/1 -apple-system,system-ui,sans-serif;z-index:4;touch-action:manipulation}
 #bPausa.on{background:rgba(255,255,255,.92);color:#000}
+body.hideui #bPausa{opacity:.3;pointer-events:auto}   /* la musica si ferma sempre al primo tocco, anche a comandi nascosti */
 #tap.flash{background:var(--ac);box-shadow:0 0 30px var(--ac)}
 #distBtn{position:fixed;right:16px;bottom:calc(var(--sb) + 92px);width:78px;height:78px;border-radius:50%;border:2px solid var(--ac2);background:rgba(43,240,255,.16);color:#fff;font:800 14px/1 -apple-system,system-ui,sans-serif;z-index:4;touch-action:none}
 #distBtn.on{background:var(--ac2);color:#000;box-shadow:0 0 30px var(--ac2)}
@@ -2352,7 +2353,7 @@ $('#sGo').onclick=closeStart;const calmo=b=>{S.lampi=b?1:0;syncAll();save();};$(
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closeSheets();});
 for(const id of ['#fAud','#sAud'])$(id).addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
 $('#pPrev').onclick=()=>play(cur-1);$('#pNext').onclick=()=>play(cur+1);
-$('#pPlay').onclick=()=>SRC==='files'?pausa():play(Math.max(cur,0));$('#bPausa').onclick=pausa;$('#mStop').onclick=ferma;
+$('#pPlay').onclick=()=>SRC==='files'?pausa():play(Math.max(cur,0));$('#bPausa').onclick=()=>{pausa();showUI();};$('#mStop').onclick=ferma;
 $('#tap').addEventListener('pointerdown',e=>{e.preventDefault();tap();});$('#tapBig').addEventListener('pointerdown',e=>{e.preventDefault();tap();});
 $('#bpmM').onclick=()=>setBpm(bpm-1);$('#bpmP').onclick=()=>setBpm(bpm+1);
 $('#spGo').onclick=()=>{const m=spotifyEmbed($('#spUrl').value.trim());
